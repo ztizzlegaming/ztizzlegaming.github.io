@@ -116,12 +116,8 @@
 
       <div id="status" class="status">Preparing your download…</div>
 
-      <!-- Store buttons -->
-      <div class="store-buttons">
-        <a id="primaryLink" href="#" rel="noopener">
-          <img id="primaryImg" src="" alt="Download">
-        </a>
-
+      <!-- Fallback store buttons -->
+      <div class="store-buttons" id="storeButtons">
         <a href="https://play.google.com/store/apps/details?id=com.jordanturley.colorsurge" rel="noopener">
           <img src="images/android.png" alt="Get it on Google Play">
         </a>
@@ -144,9 +140,8 @@
     const APP_STORE_URL = "https://apps.apple.com/app/id0000000000"; // placeholder
     const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.jordanturley.colorsurge";
 
-    const primaryLink = document.getElementById("primaryLink");
-    const primaryImg  = document.getElementById("primaryImg");
-    const statusEl    = document.getElementById("status");
+    const statusEl = document.getElementById("status");
+    const storeButtons = document.getElementById("storeButtons");
 
     function isIOS() {
       const ua = navigator.userAgent || navigator.vendor || window.opera;
@@ -160,40 +155,28 @@
     }
 
     let target = null;
-    let label = "store";
-    let img = "";
+    let label = "";
 
     if (isIOS()) {
       target = APP_STORE_URL;
       label = "App Store";
-      img = "images/apple.png";
     } else if (isAndroid()) {
       target = PLAY_STORE_URL;
       label = "Google Play";
-      img = "images/android.png";
     }
 
     if (target) {
-      primaryLink.href = target;
-      primaryImg.src = img;
-      primaryImg.alt = `Download on ${label}`;
+      statusEl.textContent = `Redirecting to ${label}…`;
 
-      let seconds = 2;
-      statusEl.textContent = `Taking you to ${label} in ${seconds}…`;
+      // Hide buttons so we don’t show duplicate store badges during redirect
+      storeButtons.style.display = "none";
 
-      const timer = setInterval(() => {
-        seconds--;
-        if (seconds <= 0) {
-          clearInterval(timer);
-          statusEl.textContent = `Redirecting to ${label}…`;
-          window.location.replace(target);
-        } else {
-          statusEl.textContent = `Taking you to ${label} in ${seconds}…`;
-        }
-      }, 1000);
+      // Small timeout gives the status text a frame to render before redirect
+      setTimeout(() => {
+        window.location.replace(target);
+      }, 50);
     } else {
       statusEl.textContent = "Choose your store:";
-      primaryLink.style.display = "none";
     }
   </script>
 </body>
