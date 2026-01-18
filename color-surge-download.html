@@ -14,6 +14,8 @@
       --stroke: rgba(255,255,255,0.12);
       --text: rgba(255,255,255,0.92);
       --muted: rgba(255,255,255,0.72);
+      --link: rgba(255,255,255,0.75);
+      --linkHover: rgba(255,255,255,0.95);
     }
 
     * { box-sizing: border-box; }
@@ -39,7 +41,7 @@
       background: var(--card);
       border: 1px solid var(--stroke);
       border-radius: 22px;
-      padding: 28px 20px;
+      padding: 28px 20px 22px;
       box-shadow: 0 18px 70px rgba(0,0,0,0.5);
       backdrop-filter: blur(10px);
       text-align: center;
@@ -91,6 +93,24 @@
       line-height: 1.4;
     }
 
+    .legal {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 12px;
+    }
+
+    .legal a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .legal a:hover {
+      color: var(--linkHover);
+      text-decoration: underline;
+    }
+
     code.inline {
       background: rgba(0,0,0,0.25);
       padding: 2px 6px;
@@ -132,6 +152,12 @@
         Share this link anywhere: <code class="inline">ztizzle.com/color-surge-download.html</code>
       </div>
 
+      <!-- Legal / support links -->
+      <div class="legal">
+        <a href="color-surge-support.html" rel="noopener">Support</a>
+        <a href="color-surge.html" rel="noopener">Privacy Policy</a>
+      </div>
+
     </div>
   </div>
 
@@ -167,11 +193,8 @@
 
     if (target) {
       statusEl.textContent = `Redirecting to ${label}…`;
+      storeButtons.style.display = "none";
 
-      // Hide buttons so we don’t show duplicate store badges during redirect
-      //storeButtons.style.display = "none";
-
-      // Small timeout gives the status text a frame to render before redirect
       setTimeout(() => {
         window.location.replace(target);
       }, 50);
