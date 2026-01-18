@@ -33,6 +33,21 @@
             border-radius: 12px;
             margin-bottom: 20px;
         }
+
+        /* Store badge styling */
+        .store-badges {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .store-badges img {
+            height: 56px;
+            max-width: 100%;
+            display: block;
+        }
+
         footer {
             text-align: center;
             font-size: 14px;
@@ -67,18 +82,16 @@
 
         <div class="card">
             <h2>Download the Game</h2>
-            <p>
-                <strong>Android (Google Play):</strong><br>
-                <a href="https://play.google.com/store/apps/details?id=com.jordanturley.colorsurge" target="_blank">
-                    https://play.google.com/store/apps/details?id=com.jordanturley.colorsurge
+
+            <div class="store-badges">
+                <a href="https://play.google.com/store/apps/details?id=com.jordanturley.colorsurge" target="_blank" rel="noopener">
+                    <img src="images/android.png" alt="Get it on Google Play">
                 </a>
-            </p>
-            <p>
-                <strong>iPhone (App Store):</strong><br>
-                <a href="#" target="_blank">
-                    Coming soon on the App Store
+
+                <a href="#" target="_blank" rel="noopener">
+                    <img src="images/apple.png" alt="Coming soon on the App Store">
                 </a>
-            </p>
+            </div>
         </div>
 
         <div class="card">
@@ -96,7 +109,7 @@
             <p>
                 You can view the full privacy policy here:
                 <br>
-                <a href="https://ztizzle.com/color-surge.html" target="_blank">
+                <a href="https://ztizzle.com/color-surge.html" target="_blank" rel="noopener">
                     https://ztizzle.com/color-surge.html
                 </a>
             </p>
