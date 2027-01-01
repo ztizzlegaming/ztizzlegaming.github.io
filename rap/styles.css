@@ -6,7 +6,6 @@
   --text: #f4f2e9;
   --muted: #c4c8b8;
   --accent: #d8f886;
-  --ink: #1b2410;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
 }
@@ -174,21 +173,6 @@ h3 { font-size: 1.1rem; }
   content: "";
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.2rem;
-  min-height: 3rem;
-  padding: 0.65rem 1.05rem;
-  border-radius: 0.45rem;
-  background: var(--accent);
-  color: var(--ink);
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.button:hover { color: var(--ink); background: #edffb9; }
-
 .hero-art {
   display: grid;
   place-items: center;
@@ -255,8 +239,13 @@ h3 { font-size: 1.1rem; }
 }
 
 .contact h2, .faq h2 { font-size: clamp(1.55rem, 3vw, 1.95rem); }
-.contact .button { margin-block: 1rem 0.55rem; }
-.contact address { font-style: normal; overflow-wrap: anywhere; }
+.contact address {
+  margin-block: 0.85rem 0.55rem;
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
 .contact .contact-note { margin-top: 1.2rem; font-size: 0.9rem; }
 .faq h2 { margin-bottom: 0.9rem; }
 
